@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" width="100%" role="img" aria-label="Yassir Benhaddouche — Archive, Software Engineering and AI, Bourges, FR">
+  <defs>
+    <filter id="canvas-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <clipPath id="plaque-clip">
+      <rect x="0" y="0" width="800" height="170" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .bg {
+      fill: #0F1D29;
+    }
+    .frame-outer {
+      fill: none;
+      stroke: #2A3D4D;
+      stroke-width: 1;
+    }
+    .frame-inner {
+      fill: none;
+      stroke: #2A3D4D;
+      stroke-width: 0.75;
+    }
+    .grain-layer {
+      opacity: 0.04;
+      animation: grainDrift 18s ease-in-out infinite alternate;
+    }
+    .title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: 6px;
+      fill: #EAE2D3;
+      text-anchor: middle;
+    }
+    .accent-rule {
+      stroke: #D9825B;
+      stroke-width: 1;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation: drawLine 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+    .status-dot {
+      fill: #C49A45;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    .meta {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 10.5px;
+      letter-spacing: 2.2px;
+      fill: #EAE2D3;
+      fill-opacity: 0.78;
+      text-anchor: middle;
+    }
+
+    @keyframes drawLine {
+      0% {
+        stroke-dashoffset: 180;
+        opacity: 0.35;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        opacity: 0.22;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes grainDrift {
+      0% {
+        transform: translate(0px, 0px);
+        opacity: 0.032;
+      }
+      50% {
+        transform: translate(-12px, -8px);
+        opacity: 0.045;
+      }
+      100% {
+        transform: translate(-24px, -16px);
+        opacity: 0.036;
+      }
+    }
+  </style>
+
+  <!-- Midnight Oil backdrop -->
+  <rect class="bg" x="0" y="0" width="800" height="170" />
+
+  <!-- Subtle animated painted-canvas grain texture -->
+  <g clip-path="url(#plaque-clip)">
+    <rect class="grain-layer" x="0" y="0" width="840" height="200" filter="url(#canvas-grain)" />
+  </g>
+
+  <!-- Double-line gallery frame -->
+  <rect class="frame-outer" x="12.5" y="12.5" width="775" height="145" />
+  <rect class="frame-inner" x="17.5" y="17.5" width="765" height="135" />
+
+  <!-- Centered classical serif title -->
+  <text class="title" x="400" y="72">YASSIR BENHADDOUCHE</text>
+
+  <!-- Self-drawing terracotta accent line -->
+  <line class="accent-rule" x1="310" y1="93" x2="490" y2="93" />
+
+  <!-- Status metadata with breathing ochre dot -->
+  <circle class="status-dot" cx="186" cy="117.8" r="2.5" />
+  <text class="meta" x="407" y="121">ARCHIVE · SOFTWARE ENGINEERING &amp; AI · BOURGES, FR</text>
+</svg>
