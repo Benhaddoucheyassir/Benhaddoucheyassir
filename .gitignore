@@ -1,0 +1,10 @@
+# Personal portfolio microsite files (kept local, excluded from GitHub Profile README repo)
+index.html
+styles.css
+app.js
+assets/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
